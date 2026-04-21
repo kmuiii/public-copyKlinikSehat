@@ -19,8 +19,10 @@ return new class extends Migration
                 ->constrained()
                 ->cascadeOnDelete();
 
-            $table->date('date_of_birth')->nullable();
-            $table->enum('gender', ['male', 'female'])->nullable();
+            $table->string('patient_code')->unique()->nullable();
+            $table->date('birth_date')->nullable();
+            $table->enum('gender', ['L', 'P'])->nullable();
+            $table->string('phone')->nullable();
             $table->text('address')->nullable();
 
             $table->timestamps();
