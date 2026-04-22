@@ -34,8 +34,8 @@ class User extends Authenticatable
     }
 
     public function isAdmin()    { return $this->role === 'admin'; }
-    public function isDoctor()   { return $this->role === 'dokter'; }
-    public function isPatient()  { return $this->role === 'pasien'; }
+    public function isDoctor()   { return $this->role === 'doctor'; }
+    public function isPatient()  { return $this->role === 'patient'; }
 
     /**
      * Get the attributes that should be cast.

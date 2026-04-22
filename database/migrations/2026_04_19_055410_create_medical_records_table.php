@@ -20,7 +20,7 @@ return new class extends Migration
                 ->cascadeOnDelete();
 
             $table->text('diagnosis');
-            $table->text('treatment')->nullable();
+            $table->text('prescription')->nullable();
             $table->text('notes')->nullable();
             $table->timestamps();
         });

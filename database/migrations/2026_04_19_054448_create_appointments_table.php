@@ -18,11 +18,16 @@ return new class extends Migration
                 ->constrained()
                 ->cascadeOnDelete();
 
+            $table->foreignId('doctor_id')
+                ->constrained()
+                ->cascadeOnDelete();
+
             $table->foreignId('schedule_id')
                 ->constrained()
                 ->cascadeOnDelete();
             $table->date('appointment_date');
             $table->string('queue_number', 10);
+            $table->text('complaint')->nullable();
 
             $table->enum('status', [
                 'booked',
