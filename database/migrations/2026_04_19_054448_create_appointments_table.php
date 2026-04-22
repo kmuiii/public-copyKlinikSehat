@@ -34,6 +34,7 @@ return new class extends Migration
                 'checked_in',
                 'examined',
                 'done',
+                'cancelled',
                 'no_show'
             ])->default('booked');
 
