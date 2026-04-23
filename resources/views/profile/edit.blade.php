@@ -8,7 +8,7 @@
 </div>
 
 <div class="row g-4">
-    {{-- ═══ KOLOM KIRI: Avatar & Info Singkat ═══ --}}
+    {{-- Avatar & Info Singkat --}}
     <div class="col-md-4">
         <div class="card text-center">
             <div class="card-body py-4">
@@ -44,7 +44,7 @@
         </div>
     </div>
 
-    {{-- ═══ KOLOM KANAN: Form ═══ --}}
+    {{-- Form --}}
     <div class="col-md-8">
 
         {{-- Tab Navigation --}}
@@ -82,7 +82,7 @@
 
         <div class="tab-content">
 
-            {{-- ── Tab Info Akun ── --}}
+            {{-- Info Akun --}}
             <div class="tab-pane fade show active" id="tab-info">
                 <div class="card">
                     <div class="card-header">Informasi Akun</div>
@@ -113,7 +113,7 @@
                 </div>
             </div>
 
-            {{-- ── Tab Data Pasien ── --}}
+            {{-- Data Pasien --}}
             @if($patient)
             <div class="tab-pane fade" id="tab-patient">
                 <div class="card">
@@ -122,7 +122,6 @@
                         <form method="POST" action="{{ route('profile.update') }}">
                             @csrf @method('PATCH')
                             <input type="hidden" name="_tab" value="patient">
-                            {{-- Teruskan nama & email agar tidak error validasi --}}
                             <input type="hidden" name="name" value="{{ $user->name }}">
                             <input type="hidden" name="email" value="{{ $user->email }}">
                             <div class="row g-3">
@@ -165,7 +164,7 @@
             </div>
             @endif
 
-            {{-- ── Tab Profil Dokter ── --}}
+            {{-- Profil Dokter --}}
             @if($doctor)
             <div class="tab-pane fade" id="tab-doctor">
                 <div class="card">
@@ -205,7 +204,7 @@
             </div>
             @endif
 
-            {{-- ── Tab Password ── --}}
+            {{-- Tab Password --}}
             <div class="tab-pane fade" id="tab-password">
                 <div class="card">
                     <div class="card-header">Ubah Password</div>
@@ -238,7 +237,7 @@
                 </div>
             </div>
 
-            {{-- ── Tab Hapus Akun ── --}}
+            {{-- Hapus Akun --}}
             <div class="tab-pane fade" id="tab-delete">
                 <div class="card border-danger">
                     <div class="card-header text-danger bg-danger bg-opacity-10">
@@ -295,7 +294,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // 
     @endif
 
-    // Buka tab delete jika ada error di sana
+    // Buka tab delete jika ada error
     @error('password', 'userDeletion')
         const deleteTab = document.querySelector('[data-bs-target="#tab-delete"]');
         if (deleteTab) new bootstrap.Tab(deleteTab).show();

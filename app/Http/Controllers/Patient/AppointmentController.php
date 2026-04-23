@@ -12,7 +12,9 @@ class AppointmentController extends Controller
 {
     private function patientId(): int
     {
-        return auth()->user()->patient->id;
+        $patient = auth()->user()->patient;
+        abort_if(is_null($patient), 403, 'Akun Anda belum memiliki data pasien. Hubungi administrator.');
+        return $patient->id;
     }
 
     public function index(Request $request)
@@ -57,15 +59,14 @@ class AppointmentController extends Controller
             return back()->withErrors(['schedule_id' => 'Kuota sesi ini sudah penuh.'])->withInput();
         }
 
-        // Validasi double booking
-        $exists = Appointment::where('doctor_id', $request->doctor_id)
-            ->where('patient_id', $this->patientId())
+        // Validasi double booking (konsisten dengan unique constraint DB)
+        $exists = Appointment::where('patient_id', $this->patientId())
+            ->where('schedule_id', $request->schedule_id)
             ->where('appointment_date', $request->appointment_date)
-            ->whereNotIn('status', ['cancelled'])
             ->exists();
 
         if ($exists) {
-            return back()->withErrors(['appointment_date' => 'Anda sudah memiliki appointment dengan dokter ini pada tanggal tersebut.'])->withInput();
+            return back()->withErrors(['appointment_date' => 'Anda sudah pernah mendaftar di jadwal dan tanggal yang sama (termasuk yang dibatalkan).'])->withInput();
         }
 
         DB::transaction(function () use ($request, $schedule) {

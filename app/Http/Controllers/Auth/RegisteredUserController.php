@@ -40,6 +40,16 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role' => 'patient',
+        ]);
+
+        // Automatic create patient
+        $patientCode = 'P-' . str_pad($user->id, 5, '0', STR_PAD_LEFT);
+        $user->patient()->create([
+            'patient_code' => $patientCode,
+            'gender'       => null,
+            'phone'        => null,
+            'address'      => null,
         ]);
 
         event(new Registered($user));

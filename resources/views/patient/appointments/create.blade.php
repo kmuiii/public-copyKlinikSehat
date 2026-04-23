@@ -22,7 +22,7 @@
         <form method="POST" action="{{ route('patient.appointments.store') }}">
             @csrf
 
-            {{-- Step 1: Pilih Dokter --}}
+            {{-- Pilih Dokter --}}
             <div class="mb-3">
                 <label class="form-label fw-semibold">Pilih Dokter *</label>
                 <select name="doctor_id" id="doctor_id" class="form-select @error('doctor_id') is-invalid @enderror"
@@ -38,7 +38,7 @@
                 @error('doctor_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
 
-            {{-- Step 2: Pilih Tanggal --}}
+            {{-- Pilih Tanggal --}}
             <div class="mb-3" x-show="doctorId" x-cloak>
                 <label class="form-label fw-semibold">Pilih Tanggal *</label>
                 <input type="date" name="appointment_date" id="appointment_date"
@@ -51,7 +51,7 @@
                 </div>
             </div>
 
-            {{-- Step 3: Pilih Sesi Jadwal --}}
+            {{-- Pilih Sesi Jadwal --}}
             <div class="mb-3" x-show="schedules.length > 0" x-cloak>
                 <label class="form-label fw-semibold">Pilih Sesi Jadwal *</label>
                 <select name="schedule_id" id="schedule_id" class="form-select @error('schedule_id') is-invalid @enderror"

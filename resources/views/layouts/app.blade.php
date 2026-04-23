@@ -20,42 +20,42 @@
         }
         body { background: #f4f8f7; font-family: 'Segoe UI', system-ui, sans-serif; }
 
-        /* NAVBAR */
+        /* navbar */
         .navbar-brand { font-weight: 700; letter-spacing: -.5px; color: #1a3c3a !important; }
         .navbar { background: #fff !important; border-bottom: 2px solid var(--brand); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
         .nav-link { color: #4a6965 !important; font-weight: 500; }
         .nav-link:hover, .nav-link.active { color: #1a3c3a !important; }
         .navbar-nav .nav-item.dropdown .dropdown-menu { border: 1px solid var(--brand-light); border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.1); }
 
-        /* BADGE ROLE */
+        /* badge role */
         .badge-admin  { background: #e74c3c; }
         .badge-dokter { background: #2980b9; }
         .badge-pasien { background: var(--brand-dark); }
 
-        /* CARDS */
+        /* cards */
         .card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
         .card-header { background: var(--brand-light); border-bottom: 1px solid var(--brand); border-radius: 12px 12px 0 0 !important; font-weight: 600; color: #1a3c3a; }
 
-        /* BUTTONS */
+        /* buttons */
         .btn-brand { background: var(--brand); color: #1a3c3a; border: none; font-weight: 600; }
         .btn-brand:hover { background: var(--brand-dark); color: #fff; }
 
-        /* TABLE */
+        /* table */
         .table thead th { background: var(--brand-light); color: #1a3c3a; font-weight: 600; border-bottom: 2px solid var(--brand); }
 
-        /* FLASH */
+        /* flash message */
         .flash-message { position: fixed; top: 80px; right: 20px; z-index: 9999; min-width: 300px; animation: slideIn .3s ease; }
         @keyframes slideIn { from { opacity:0; transform: translateX(40px); } to { opacity:1; transform: translateX(0); } }
 
-        /* PAGE HEADER */
+        /* page header */
         .page-header { background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%); color: #1a3c3a; padding: 1.5rem 2rem; margin-bottom: 1.5rem; }
         .page-header h1 { font-size: 1.5rem; font-weight: 700; margin: 0; }
         .page-header p { margin: 0; opacity: .7; font-size: .9rem; }
 
-        /* STATUS BADGE */
+        /* status badge */
         .status-badge { padding: .3em .75em; border-radius: 20px; font-size: .8rem; font-weight: 600; }
 
-        /* QUEUE CARD */
+        /* queue */
         .queue-card { border-left: 4px solid var(--brand); }
         .queue-number { font-size: 1.1rem; font-weight: 700; color: var(--brand-dark); }
     </style>
