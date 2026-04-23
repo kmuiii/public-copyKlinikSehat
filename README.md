@@ -6,7 +6,7 @@ Program `KlinikSehat` ini dibuat sebagai bagian dari tugas mata kuliah Pemrogram
 Klinik Pratama di Purwokerto memiliki 5 Dokter dengan spesialisasi berbeda. Pendaftaran pasien masih menual dengan nomor antrian kertas, sehingga sering terjadi overbooking dan antrian tidak tertata.
 
 ## Gambaran Relasi Antar Model
-![Relasi Antar Model](storage/app/public/image.png)
+![Relasi Antar Model](image.png)
 
 ## Fitur yang Terimplementasi
 1. Autentikasi (Admin, Dokter, Pasien) dengan Breeze
